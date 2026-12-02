@@ -1,12 +1,12 @@
 {
     "steps": [
         {
-            "thought": "The user is asking about what other items people usually purchase together with the \"YAHILL Hunting Archery Armguard Leather Arm Guard with Two Straps\". This is a \"also_buy\" relationship query. Let me first find this product in the knowledge graph.",
+            "thought": "The user is asking about what other items people usually purchase together with the \"YAHILL Hunting Archery Armguard Leather Arm Guard with Two Straps\". I need to find this product in the knowledge graph and then look at the \"also_buy\" edges to find what people purchase together with it.\n\nLet me start by searching for this product.",
             "actions": [
                 [
                     "global_search",
                     {
-                        "search_term": "YAHILL Hunting Archery Armguard Leather Arm Guard with Two Straps",
+                        "search_term": "YAHILL Hunting Archery Armguard Leather Arm Guard Two Straps",
                         "top_k": 10,
                         "node_type": "product"
                     }
@@ -14,60 +14,50 @@
             ]
         },
         {
-            "thought": "The exact product \"YAHILL Hunting Archery Armguard Leather Arm Guard with Two Straps\" wasn't found in the top results. Let me search more specifically for \"YAHILL\" brand.",
-            "actions": [
-                [
-                    "global_search",
-                    {
-                        "node_type": "brand",
-                        "search_term": "YAHILL",
-                        "top_k": 10
-                    }
-                ]
-            ]
-        },
-        {
-            "thought": "Found the YAHILL brand with id 1027689. Let me look at the products associated with this brand.",
+            "thought": "I found the product: id 840893 - \"YAHILL Hunting Archery Armguard Leather Arm Guard with Two Straps\". Now I need to look at the \"also_buy\" edges to find what people usually purchase together with this armguard.",
             "actions": [
                 [
                     "local_search",
                     {
-                        "node_id": 1027689,
-                        "edge_type": "has_brand"
+                        "node_id": 840893,
+                        "edge_type": "also_buy"
                     }
                 ]
             ]
         },
         {
-            "thought": "Found the product: id 840893 - \"YAHILL Hunting Archery Armguard Leather Arm Guard with Two Straps\". Now let me look at the \"also_buy\" relationships for this product to find what people usually purchase together with it.",
+            "thought": "I found the products that people usually purchase together with the YAHILL Hunting Archery Armguard. Let me get more details about these products.",
             "actions": [
                 [
-                    "local_search",
+                    "get_documents",
                     {
-                        "edge_type": "also_buy",
-                        "node_id": 840893
+                        "node_ids": [
+                            835166,
+                            359404,
+                            21652
+                        ]
                     }
                 ]
             ]
         },
         {
-            "thought": "I found the \"also_buy\" relationships for the YAHILL Hunting Archery Armguard Leather Arm Guard with Two Straps. The products people usually purchase together with it are:\n\n1. id: 835166 - Archery Sealskin Arrow Rest Plate Adhesive Backed Stick on Traditional Hunting Recurve Longbow 2pcs\n2. id: 359404 - OMP Mountain Man Suede Side/Back Quiver with Hook\n3. id: 21652 - Precision Archery, Nocking Pliers - by Allen\n\nLet me finish with these answers.",
+            "thought": "I now have the information about what people usually purchase together with the YAHILL Hunting Archery Armguard. The \"also_buy\" edges show three products:\n\n1. Archery Sealskin Arrow Rest Plate Adhesive Backed Stick on Traditional Hunting Recurve Longbow 2pcs (id: 835166)\n2. OMP Mountain Man Suede Side/Back Quiver with Hook (id: 359404)\n3. Precision Archery, Nocking Pliers - by Allen (id: 21652)\n\nLet me finish with these three product IDs.",
             "actions": [
                 [
                     "finish",
                     {
                         "answer_ids": [
-                            "835166",
-                            "359404",
-                            "21652"
+                            835166,
+                            359404,
+                            21652
                         ]
                     }
                 ]
             ]
         }
     ],
-    "input_tokens": 4382,
-    "generated_tokens": 579,
-    "latency": 7.555,
+    "input_tokens": 8095,
+    "generated_tokens": 503,
+    "latency": 8.41,
     "id": 7
 }

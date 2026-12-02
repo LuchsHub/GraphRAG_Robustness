@@ -1,7 +1,7 @@
 {
     "steps": [
         {
-            "thought": "The user wants to find products from the brand \"Allegro Industries\". Let me search for this brand in the knowledge graph.",
+            "thought": "The user is asking about products from the brand \"Allegro Industries\". Let me search for this brand in the knowledge graph.",
             "actions": [
                 [
                     "global_search",
@@ -14,7 +14,7 @@
             ]
         },
         {
-            "thought": "I found \"Allegro Industries\" with ID 960299. Now let me find all products associated with this brand by looking at its local neighbors.",
+            "thought": "I found \"Allegro Industries\" with ID 960299. Now let me look at the products associated with this brand by exploring its local neighbors.",
             "actions": [
                 [
                     "local_search",
@@ -26,18 +26,53 @@
             ]
         },
         {
-            "thought": "I found two neighbors of the Allegro Industries brand node. One is a product (Allegro Industries 2025 Full Mask Storage Bag) and the other seems to be a category (Industrial & Scientific). Let me also check if there are other products connected to this brand through other edge types.",
+            "thought": "The local search with \"has_brand\" edge type from the brand node returned two neighbors. One is a product (Allegro Industries 2025 Full Mask Storage Bag) and the other seems to be a category (Industrial & Scientific). Let me also check for other edge types to find more products. Let me try \"connected_to\", \"related_to\", \"associated_with\", and \"linked_with\" to see if there are more products.",
             "actions": [
                 [
                     "local_search",
                     {
+                        "edge_type": "connected_to",
+                        "node_id": 960299
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "related_to",
+                        "node_id": 960299
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "associated_with",
+                        "node_id": 960299
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "linked_with",
                         "node_id": 960299
                     }
                 ]
             ]
         },
         {
-            "thought": "The local search shows that the only product directly associated with the Allegro Industries brand (via the \"has_brand\" edge) is the \"Allegro Industries 2025 Full Mask Storage Bag, 16\" x 14\", Black\" (id: 318067). The other connections seem to be unrelated products connected through other edge types.\n\nLet me also check if there are products that are \"related to\" or \"associated with\" this brand, or if there are other products in the same category. Let me also look at the category \"Industrial & Scientific\" to see what other products are in that category.\n\nActually, the user is asking specifically about products from the Allegro Industries brand. The only product directly linked to this brand is the Full Mask Storage Bag. Let me also check if there are other products that might be related to this brand through other edges.\n\nLet me look at the product's neighbors to see if there are related products.",
+            "thought": "The results from connected_to, related_to, associated_with, and linked_with don't seem to be relevant products from Allegro Industries. The only product directly associated with the brand via \"has_brand\" is the \"Allegro Industries 2025 Full Mask Storage Bag, 16\" x 14\", Black\" (id: 318067).\n\nLet me also check if there are more products by searching for products with \"Allegro\" in the name.",
+            "actions": [
+                [
+                    "global_search",
+                    {
+                        "node_type": "product",
+                        "search_term": "Allegro Industries",
+                        "top_k": 10
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": "The global search for products with \"Allegro Industries\" didn't return any products from that brand. The only product I found directly associated with the brand is the \"Allegro Industries 2025 Full Mask Storage Bag, 16\" x 14\", Black\" (id: 318067).\n\nLet me also check the product's neighbors to see if there are related products.",
             "actions": [
                 [
                     "local_search",
@@ -48,7 +83,7 @@
             ]
         },
         {
-            "thought": "The product \"Allegro Industries 2025 Full Mask Storage Bag\" is in the categories \"protective gear\" and \"airsoft\". The only product directly from the Allegro Industries brand is this one. Let me check if there are other products in the \"protective gear\" or \"airsoft\" categories that might be from Allegro Industries, or if there are other products related to this brand.\n\nActually, looking at the results, the only product directly associated with the Allegro Industries brand (via the \"has_brand\" edge) is the \"Allegro Industries 2025 Full Mask Storage Bag, 16\" x 14\", Black\" (id: 318067). \n\nThe user asked \"what other products are available from this brand?\" - so they want to know what products Allegro Industries makes. Based on the knowledge graph, the only product I can find from this brand is the Full Mask Storage Bag. Let me provide this answer.",
+            "thought": "The product \"Allegro Industries 2025 Full Mask Storage Bag\" is in the categories \"protective gear\" and \"airsoft\". The related products don't seem to be from Allegro Industries. \n\nBased on my search, the only product I can find from the brand \"Allegro Industries\" in this knowledge graph is the \"Allegro Industries 2025 Full Mask Storage Bag, 16\" x 14\", Black\" (id: 318067).\n\nLet me provide this answer to the user.",
             "actions": [
                 [
                     "finish",
@@ -61,8 +96,8 @@
             ]
         }
     ],
-    "input_tokens": 2586,
-    "generated_tokens": 746,
-    "latency": 7.923,
+    "input_tokens": 3181,
+    "generated_tokens": 879,
+    "latency": 9.849,
     "id": 55
 }

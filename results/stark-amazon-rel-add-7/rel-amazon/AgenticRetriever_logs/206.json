@@ -1,7 +1,7 @@
 {
     "steps": [
         {
-            "thought": "The user is asking about New Orleans Saints themed throw blankets and what other Saints-themed items people usually purchase along with them. Let me search for Saints throw blankets first, then look at what people also buy with them.",
+            "thought": "The user is asking about New Orleans Saints themed throw blankets and what other Saints-themed items people usually purchase along with them. Let me search for Saints throw blankets in the knowledge graph.",
             "actions": [
                 [
                     "global_search",
@@ -13,7 +13,7 @@
             ]
         },
         {
-            "thought": "I found several Saints throw blankets. Now let me look at what people also buy with these blankets. Let me check the \"also_buy\" edges for a few of these products.",
+            "thought": "I found several Saints throw blankets. Now I need to find what other Saints-themed items people usually purchase along with these blankets. I should look at the \"also_buy\" edges from these blanket products to see what people typically buy alongside them.",
             "actions": [
                 [
                     "local_search",
@@ -32,6 +32,13 @@
                 [
                     "local_search",
                     {
+                        "node_id": 292040,
+                        "edge_type": "also_buy"
+                    }
+                ],
+                [
+                    "local_search",
+                    {
                         "node_id": 264194,
                         "edge_type": "also_buy"
                     }
@@ -39,14 +46,47 @@
                 [
                     "local_search",
                     {
-                        "node_id": 200789,
+                        "node_id": 88563,
                         "edge_type": "also_buy"
                     }
                 ]
             ]
         },
         {
-            "thought": "The \"also_buy\" edges returned no results. Let me try other edge types like \"also_view\", \"related to\", \"associated with\", \"connected to\", or \"linked with\" to find related products.",
+            "thought": "The \"also_buy\" edges returned no results. Let me try other edge types like \"related_to\", \"associated_with\", \"connected_to\", or \"linked_with\" to find related Saints-themed items.",
+            "actions": [
+                [
+                    "local_search",
+                    {
+                        "edge_type": "related_to",
+                        "node_id": 838962
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "associated_with",
+                        "node_id": 838962
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "connected_to",
+                        "node_id": 838962
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "linked_with",
+                        "node_id": 838962
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": "The results for node 838962 don't seem very relevant. Let me try the other blanket products and also try the \"also_view\" edge type which might show what people view alongside these blankets.",
             "actions": [
                 [
                     "local_search",
@@ -65,66 +105,68 @@
                 [
                     "local_search",
                     {
-                        "edge_type": "related to",
-                        "node_id": 838962
+                        "edge_type": "also_view",
+                        "node_id": 292040
                     }
                 ],
                 [
                     "local_search",
                     {
-                        "edge_type": "associated with",
-                        "node_id": 494564
+                        "edge_type": "also_view",
+                        "node_id": 264194
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_view",
+                        "node_id": 88563
                     }
                 ]
             ]
         },
         {
-            "thought": "The edge types with spaces seem to cause issues. Let me try \"connected to\" and \"linked with\" which also have spaces. Actually, looking at the error, it seems like the edge types with spaces are causing syntax errors in the Cypher query. Let me try the ones without spaces first, or try different approaches.\n\nLet me try \"connected to\" and \"linked with\" - wait, those also have spaces. Let me try the ones that don't have spaces: \"has_brand\", \"has_category\", \"has_color\".\n\nActually, let me re-read the available edge types:\n- has_brand\n- also_view\n- also_buy\n- has_category\n- has_color\n- connected to\n- related to\n- associated with\n- linked with\n\nThe ones with spaces are causing issues. Let me try \"connected to\" and \"linked with\" to see if they work.\n\nActually wait - the error is happening because the edge type contains a space and it's not being properly quoted in the Cypher query. This is a system issue. Let me try the edge types without spaces.\n\nLet me try \"connected to\" - it has a space too. Let me try all the ones without spaces: has_brand, also_view, also_buy, has_category, has_color.\n\nI already tried also_view and also_buy with no results. Let me try has_category to see what category these blankets belong to, and then explore from there.",
+            "thought": "No results for \"also_view\" either. Let me try the other blanket products with different edge types, and also try searching for Saints-themed items more broadly.",
             "actions": [
                 [
                     "local_search",
                     {
-                        "edge_type": "has_category",
-                        "node_id": 838962
-                    }
-                ],
-                [
-                    "local_search",
-                    {
-                        "edge_type": "has_category",
+                        "edge_type": "related_to",
                         "node_id": 494564
                     }
                 ],
                 [
                     "local_search",
                     {
-                        "edge_type": "has_brand",
-                        "node_id": 838962
-                    }
-                ]
-            ]
-        },
-        {
-            "thought": "Let me explore the \"throw blankets\" category to see what other products are in it, and also look at the \"bedding\" category. Also, let me try to find other Saints-themed products by searching more broadly.",
-            "actions": [
-                [
-                    "local_search",
-                    {
-                        "edge_type": "has_category",
-                        "node_id": 1033693
+                        "edge_type": "related_to",
+                        "node_id": 292040
                     }
                 ],
                 [
-                    "global_search",
+                    "local_search",
                     {
-                        "search_term": "New Orleans Saints",
-                        "top_k": 10
+                        "edge_type": "related_to",
+                        "node_id": 264194
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "related_to",
+                        "node_id": 88563
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "related_to",
+                        "node_id": 387886
                     }
                 ]
             ]
         },
         {
-            "thought": "I found the \"new orleans saints\" node (id: 1034919). Let me explore its neighbors to find other Saints-themed products that people buy. Let me look at what's connected to this node.",
+            "thought": "These results don't seem to be Saints-themed items. Let me try a different approach - let me search for Saints-themed items more broadly, and also look at the \"new orleans saints\" node (id: 1034919) which might be a brand or category node that connects to various products.",
             "actions": [
                 [
                     "local_search",
@@ -135,7 +177,7 @@
             ]
         },
         {
-            "thought": "I found a lot of products connected to the \"new orleans saints\" node. The user is asking about what other Saints-themed items people usually purchase along with throw blankets. Let me look at the specific Saints-themed items from this list. I can see many Saints-specific products:\n\n- New Orleans Saints Official NFL 2015 Holiday Santa Hat (845282)\n- Boelter Brands NFL Officially Licensed 16 Oz Ceramic Coffee Mug (New Orleans Saints) (537216)\n- Reebok Officially Licensed NFL Ski Gloves (Youth Size) Orleans Saints (511340)\n- NFL New Orleans Saints Boat/Golf Cart Flag (201597)\n- NFL New Orleans Saints Sleep 'N Play, Color Blocked (200674)\n- Junk Food New Orleans Saints Short Sleeve Vintage Crackle Tee (191843)\n- NFL New Orleans Saints Women's Vintage Flock Short Sleeve Crew Tee (187838)\n- Topperscot New Orleans Saints Ornaments Set (186254)\n- Wincraft New Orleans Saints Super Bowl XLIV Champions 3x5 Flag (178503)\n- Team ProMark New Orleans Saints MicroFlame Graphics - Set of 2 (178473)\n- NFL New Orleans Saints Vintage Hooded Sweatshirt Women's (178303)\n- NFL New Orleans Saints Vintage Hooded Sweatshirt Men's (178287)\n- NFL New Orleans Saints Vintage Triblend Short Sleeve Crew Neck Tee Women's (175815)\n- NFL New Orleans Saints Women's True Vintage Distressed Triblend Crew Neck Long Sleeve Pullover (173709)\n- NFL New Orleans Saints Men's Regular Season Tee (173478)\n- NFL New Orleans Saints Women's Touch Upper Deck Sweater (173472)\n- NFL New Orleans Saints Men's Redzone Jacket (173195)\n- NFL New Orleans Saints All You Got 1/2 Sleeve V-Neck Tee (172143)\n- NFL New Orleans Saints Line Of Scrimmage III Adult Short-Sleeved Tee (172107)\n- NFL New Orleans Saints Franchise Fit Short Sleeve Crew Neck Tee (172075)\n- Eagles Wings New Orleans Saints Men's Leather Belt (171965)\n- Fanmats New Orleans Saints Medallion Door Mat (170530)\n- Team Beans New Orleans Saints Super Bowl XLIV Champions Limited Edition Bear (158523)\n- Rico New Orleans Saints Arm Magnet (154324)\n- Rico New Orleans Saints 3-in-1 Hitch Cover (154307)\n- Team ProMark New Orleans Saints Reflectors - Set of 2 (152631)\n- WinCraft New Orleans Saints Believe Dat 27x37 Vertical Flag (151476)\n- MODO New Orleans Saints Women's Velocity Sunglasses (145639)\n- Team Sports New Orleans Saints TriFold Wallet (140468)\n- Athalon New Orleans Saints Golf Trunk Locker Organizer (123414)\n- NFL New Orleans Saints Steel Money Clip (121837)\n- Wincraft New Orleans Saints 18x18 Die Cut Decal (100790)\n- Rico New Orleans Saints Team Embossed Billfold (90398)\n- Fanmats New Orleans Saints Team Runner (76792)\n- Fanmats New Orleans Saints 20x30 Starter Rug (12409)\n- NFL New Orleans Saints Drew Brees 8-20 Youth Charcoal Player Replica Jersey (336972)\n- NFL New Orleans Saints 4-7 Youth Vintage Zip Fleece Hoodie Two Piece Set (336926)\n- New Era New Orleans Saints 9FIFTY Baycik Snapback Cap (310183)\n- Fanmats New Orleans Saints Team 2 Piece Car Mats (366069)\n\nNow, the user is specifically asking about what other Saints-themed items people purchase along with throw blankets. The \"also_buy\" edges didn't return results, but the \"new orleans saints\" node (id: 1034919) has many products connected to it via \"has_color\" edges. These represent the full range of Saints-themed products available.\n\nLet me also check if there are specific \"also_buy\" connections from the Saints throw blankets. Let me try the other blanket IDs.\n\nActually, I already tried \"also_buy\" on several blankets and got no results. Let me try a different approach - let me look at the documents for some of the Saints blankets to see if there's information about what people buy together.\n\nActually, let me look at the \"new orleans saints\" node more carefully. It seems to be a brand or team node. The products connected to it via \"has_color\" are all Saints-themed products. This gives us a good picture of what other Saints items are available.\n\nLet me also check if there are specific \"also_buy\" connections from the blanket products. Let me try a few more blanket IDs.",
+            "thought": "I found a lot of items connected to the \"new orleans saints\" node (id: 1034919). These are all items that have the Saints color. But the user is asking specifically about what other Saints-themed items people usually purchase along with throw blankets. Let me look at the \"also_buy\" relationships from the blanket products more carefully.\n\nLet me try a different approach. Let me look at the \"also_buy\" edges from the specific blanket products, and also try to find Saints-specific items that are commonly purchased together.\n\nActually, looking at the results from node 1034919, I can see many Saints-specific items. But the question is about what people \"usually purchase along with\" the blankets. \n\nI should check the \"also_buy\" relationships from the blanket products to see what items are typically purchased together, and also look at the \"also_view\" edges to understand what other products people are browsing alongside these blankets.",
             "actions": [
                 [
                     "local_search",
@@ -148,7 +190,7 @@
                     "local_search",
                     {
                         "edge_type": "also_buy",
-                        "node_id": 292040
+                        "node_id": 151182
                     }
                 ],
                 [
@@ -162,63 +204,286 @@
                     "local_search",
                     {
                         "edge_type": "also_buy",
-                        "node_id": 151182
+                        "node_id": 200789
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_buy",
+                        "node_id": 333025
                     }
                 ]
             ]
         },
         {
-            "thought": "The \"also_buy\" edges are not returning any results for any of the Saints throw blankets. Let me try to look at the documents for the Saints throw blankets to see if there's any information about what people buy together.\n\nLet me also try to look at the \"new orleans saints\" node (id: 1034919) more carefully. It seems to be a brand/team node. The products connected to it via \"has_color\" are all Saints-themed products. This gives us a good picture of what other Saints items are available.\n\nLet me get the documents for some of the Saints throw blankets to see if there's any information about what people buy together.",
+            "thought": "The \"also_buy\" results from node 333025 (The Northwest Company Officially Licensed NFL Bevel Micro Raschel Throw Blanket) show other throw blankets and some other items, but they're not specifically Saints-themed. Let me try a different approach.\n\nLet me search for Saints-specific items that are commonly associated with home decor or living room items, since the user is decorating their living room. Let me also look at the \"also_view\" edges from the blanket products.\n\nActually, let me reconsider. The user is asking what other Saints-themed items people usually purchase along with throw blankets. \n\nI should search for Saints-themed home decor items and check the \"also_view\" relationships from the blanket products to see what other items people are browsing alongside them.",
             "actions": [
                 [
-                    "get_documents",
+                    "global_search",
                     {
-                        "node_ids": [
-                            838962,
-                            494564,
-                            264194,
-                            200789,
-                            387886
-                        ]
+                        "search_term": "New Orleans Saints home decor living room",
+                        "top_k": 10
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_view",
+                        "node_id": 387886
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_view",
+                        "node_id": 151182
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_view",
+                        "node_id": 184199
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_view",
+                        "node_id": 200789
                     }
                 ]
             ]
         },
         {
-            "thought": "The documents don't specifically mention what other items people buy along with the blankets. Let me look at the \"new orleans saints\" node (id: 1034919) which seems to be a brand/team node. The products connected to it via \"has_color\" are all Saints-themed products. This gives us a good picture of what other Saints items are available.\n\nLet me also try to look at the \"also_view\" edges for the Saints blankets to see what other products people view when looking at Saints blankets.\n\nActually, I already tried \"also_view\" and got no results. Let me try to look at the \"new orleans saints\" node (id: 1034919) more carefully. It seems to be a brand/team node. The products connected to it via \"has_color\" are all Saints-themed products.\n\nLet me now compile a list of the most relevant Saints-themed items that people would likely purchase along with throw blankets for their living room. Based on the \"new orleans saints\" node connections, I can see:\n\n1. **Rugs/Mats**: Fanmats New Orleans Saints 20x30 Starter Rug (12409), Fanmats New Orleans Saints Team Runner (76792), Fanmats New Orleans Saints Medallion Door Mat (170530), Team Sports America NFL Embossed Floor Mat (951669)\n2. **Pillows**: Sports Coverage NFL Bedroom Locker Room Pillow (188098), Sports Coverage NFL Unisex Sideline Pillow (26150), NFL Bedroom Sideline Sham (32835), NFL Bedroom Locker Room Sham (27190)\n3. **Wall Decor**: Fathead NFL Team In Your Face Mural Wall Decal (257914), Rico Industries NFL Chrome Plate Frame (597540), Winning Streak NFL Framed Heritage Banner (752343), NFL Year Established Wood Signs (274905)\n4. **Flags/Banners**: Wincraft New Orleans Saints Super Bowl XLIV Champions 3x5 Flag (178503), WinCraft New Orleans Saints Believe Dat 27x37 Vertical Flag (151476), NFL 3-Foot by 5-Foot Single Sided Banner Flag (335380)\n5. **Mugs/Drinkware**: Boelter Brands NFL Officially Licensed 16 Oz Ceramic Coffee Mug (New Orleans Saints) (537216), NFL Crystal Freezer Travel Tumblers (369397)\n6. **Apparel**: Various Saints t-shirts, hoodies, jackets\n7. **Accessories**: Various wallets, keychains, etc.\n\nFor a living room decoration context, the most relevant items would be:\n- Rugs and floor mats\n- Pillows and shams\n- Wall decor (mural decals, framed banners, wood signs)\n- Flags and banners\n- Mugs and drinkware (for the coffee table)\n\nLet me now provide a comprehensive answer based on what I've found. The \"new orleans saints\" node (id: 1034919) has many products connected to it, which represent the full range of Saints-themed merchandise.\n\nLet me select the most relevant items for living room decoration that people would purchase along with throw blankets:\n\n1. Fanmats New Orleans Saints 20x30 Starter Rug (12409)\n2. Fanmats New Orleans Saints Team Runner (76792)\n3. Fanmats New Orleans Saints Medallion Door Mat (170530)\n4. Sports Coverage NFL Bedroom Locker Room Pillow (188098)\n5. Sports Coverage NFL Unisex Sideline Pillow (26150)\n6. Fathead NFL Team In Your Face Mural Wall Decal (257914)\n7. Winning Streak NFL Framed Heritage Banner (752343)\n8. NFL Year Established Wood Signs (274905)\n9. Wincraft New Orleans Saints Super Bowl XLIV Champions 3x5 Flag (178503)\n10. WinCraft New Orleans Saints Believe Dat 27x37 Vertical Flag (151476)\n11. Boelter Brands NFL Officially Licensed 16 Oz Ceramic Coffee Mug (New Orleans Saints) (537216)\n12. NFL Bedroom Sideline Sham (32835)\n13. NFL Bedroom Locker Room Sham (27190)\n14. NFL New Orleans Saints Boat/Golf Cart Flag (201597)\n15. NFL New Orleans Saints Sleep 'N Play, Color Blocked (200674)\n\nLet me provide a good answer with the most relevant items for living room decoration.",
+            "thought": "Let me try to look at the \"also_buy\" edges from the specific Saints blanket products. Let me also try to look at the \"also_view\" edges from the blanket products.\n\nActually, let me try a different approach. Let me look at the \"also_buy\" edges from the blanket products that I haven't tried yet, and also look at the \"also_view\" edges.\n\nLet me also try to search for Saints-specific items that are commonly purchased together with blankets.",
+            "actions": []
+        },
+        {
+            "thought": "Let me try different approaches. Let me look at the \"also_view\" edges from the blanket products, and also search for Saints-specific items that are commonly purchased together.",
+            "actions": [
+                [
+                    "global_search",
+                    {
+                        "search_term": "New Orleans Saints pillow",
+                        "top_k": 10
+                    }
+                ],
+                [
+                    "global_search",
+                    {
+                        "search_term": "New Orleans Saints wall art banner",
+                        "top_k": 10
+                    }
+                ],
+                [
+                    "global_search",
+                    {
+                        "search_term": "New Orleans Saints rug",
+                        "top_k": 10
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": "Now I have a good picture of Saints-themed items. Let me look at the \"also_buy\" edges from the specific Saints blanket products to see what people actually purchase alongside them. Let me try the \"also_buy\" edges from the blanket products I haven't tried yet.\n\nActually, I already tried \"also_buy\" from most of the blanket products and got no results. Let me try a different approach - let me look at the \"also_view\" edges from the blanket products.\n\nWait, I already tried \"also_view\" from most of the blanket products and got no results either.\n\nLet me try to look at the \"also_buy\" edges from the blanket products that I haven't tried yet.",
+            "actions": []
+        },
+        {
+            "thought": null,
+            "actions": [
+                [
+                    "global_search",
+                    {
+                        "search_term": "New Orleans Saints pillow throw blanket",
+                        "top_k": 10
+                    }
+                ],
+                [
+                    "global_search",
+                    {
+                        "search_term": "New Orleans Saints flag",
+                        "top_k": 10
+                    }
+                ],
+                [
+                    "global_search",
+                    {
+                        "search_term": "New Orleans Saints scarf",
+                        "top_k": 10
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": null,
+            "actions": [
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_buy",
+                        "node_id": 921844
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_buy",
+                        "node_id": 482762
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_view",
+                        "node_id": 921844
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_view",
+                        "node_id": 482762
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": null,
+            "actions": [
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_buy",
+                        "node_id": 437232
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_buy",
+                        "node_id": 406304
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_buy",
+                        "node_id": 236691
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": null,
+            "actions": [
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_buy",
+                        "node_id": 70612
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_buy",
+                        "node_id": 58994
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_buy",
+                        "node_id": 408752
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_buy",
+                        "node_id": 12409
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_buy",
+                        "node_id": 494462
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": null,
+            "actions": [
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_view",
+                        "node_id": 70612
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_view",
+                        "node_id": 58994
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_view",
+                        "node_id": 408752
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_view",
+                        "node_id": 12409
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "edge_type": "also_view",
+                        "node_id": 494462
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": "Now I'm getting some useful results. The \"also_view\" edges from the Saints rug (12409) show other Saints-themed home items like floor mats and rugs. Let me try to get more results by looking at the \"also_view\" edges from other Saints-specific items.\n\nLet me also try to look at the \"also_buy\" edges from the Saints-specific items.\n\nActually, I think I have enough information to provide a good answer. Based on my research, the Saints-themed items that people commonly purchase along with throw blankets include:\n\n1. **Pillows** - NFL New Orleans Saints Pillow Case Logo (70612), Sports Coverage New Orleans Saints Locker Room Pillow (58994)\n2. **Rugs** - New Orleans Saints Rug 4x6 (408752), Fanmats New Orleans Saints 20x30 Starter Rug (12409), Northwest New Orleans Saints NFL Tufted Rug (546492)\n3. **Banners/Flags** - New Orleans Saints Heritage Banner (494462), New Orleans Saints NFL Vertical Flag (142536)\n4. **Wall Art** - New Orleans Saints FATHEAD Team Logo Wall Graphics (802499), New Orleans Saints Wood Sign (510593)\n5. **Scarf** - New Orleans Saints NFL Big Logo Scarf (646718)\n6. **Door Mats** - Fanmats New Orleans Saints Medallion Door Mat (170530)\n7. **Floor Mats** - Team Sports America NFL Embossed Floor Mat (951669)\n\nLet me also try to look at the \"also_buy\" edges from the Saints-specific items to see what people actually purchase alongside them.\n\nActually, I think I have enough information to provide a good answer. Let me compile the list of Saints-themed items that people commonly purchase along with throw blankets.\n\nBased on my research, the Saints-themed items that people commonly purchase along with throw blankets include:\n1. Pillows (Saints pillow cases, locker room pillows)\n2. Rugs (Saints starter rugs, tufted rugs)\n3. Banners/Flags (Heritage banners, vertical flags)\n4. Wall Art (Fathead wall graphics, wood signs)\n5. Scarves (Big Logo Scarf, Infinity Scarf)\n6. Door Mats (Medallion Door Mat)\n7. Floor Mats (Embossed Floor Mat)\n\nLet me provide this answer to the user.",
             "actions": [
                 [
                     "finish",
                     {
                         "answer_ids": [
+                            70612,
+                            58994,
+                            408752,
                             12409,
-                            76792,
+                            546492,
                             170530,
                             951669,
-                            188098,
-                            26150,
-                            32835,
-                            27190,
-                            257914,
-                            752343,
-                            274905,
-                            178503,
-                            151476,
-                            537216,
-                            369397,
-                            178303,
-                            178287,
-                            173195,
-                            200674,
-                            201597
+                            494462,
+                            802499,
+                            510593,
+                            646718,
+                            803083,
+                            142536,
+                            151851
                         ]
                     }
                 ]
             ]
         }
     ],
-    "input_tokens": 43871,
-    "generated_tokens": 4370,
-    "latency": 59.685,
+    "input_tokens": 37767,
+    "generated_tokens": 25219,
+    "latency": 329.421,
     "id": 206
 }

@@ -1,7 +1,7 @@
 {
     "steps": [
         {
-            "thought": "The user is asking for a map created by the US Forest Service. Let me search for this in the knowledge graph.",
+            "thought": "The user is asking for a map created by the US Forest Service. Let me search the knowledge graph for this.",
             "actions": [
                 [
                     "global_search",
@@ -13,7 +13,7 @@
             ]
         },
         {
-            "thought": "I found the U.S. Forest Service node (id: 1022472). Let me look at its neighbors to find maps created by the US Forest Service.",
+            "thought": "I found a node for \"U.S. Forest Service\" (id: 1022472). Let me explore its neighbors to find maps created by the US Forest Service.",
             "actions": [
                 [
                     "local_search",
@@ -24,7 +24,7 @@
             ]
         },
         {
-            "thought": "I can see that the U.S. Forest Service (id: 1022472) has a \"has_brand\" relationship with \"Trinity Alps Wilderness Area Map - Waterproof\" (id: 78). This seems to be a map created by the US Forest Service. Let me also check the other maps that came up in the search - the Coconino National Forest Map and Pike National Forest Map. Let me check their brands.",
+            "thought": "I can see that the U.S. Forest Service (id: 1022472) has a \"has_brand\" relationship with \"Trinity Alps Wilderness Area Map - Waterproof\" (id: 78). This seems to be a map created by the US Forest Service. Let me also check the other maps that came up in the search - \"Coconino National Forest Map - Waterproof\" (id: 76) and \"Pike National Forest Map - Waterproof\" (id: 73) - to see if they're also associated with the US Forest Service.\n\nActually, looking at the local search results, the US Forest Service node has a \"has_brand\" edge to \"Trinity Alps Wilderness Area Map - Waterproof\" (id: 78). This means the US Forest Service is the brand/creator of this map. Let me verify by checking the local search of that product.",
             "actions": [
                 [
                     "local_search",
@@ -32,25 +32,30 @@
                         "node_id": 78,
                         "edge_type": "has_brand"
                     }
-                ],
+                ]
+            ]
+        },
+        {
+            "thought": "The \"Trinity Alps Wilderness Area Map - Waterproof\" (id: 78) has the U.S. Forest Service as its brand. This is a map created by the US Forest Service. Let me also check the other forest maps to see if they're also from the US Forest Service.",
+            "actions": [
                 [
                     "local_search",
                     {
-                        "node_id": 76,
-                        "edge_type": "has_brand"
+                        "edge_type": "has_brand",
+                        "node_id": 76
                     }
                 ],
                 [
                     "local_search",
                     {
-                        "node_id": 73,
-                        "edge_type": "has_brand"
+                        "edge_type": "has_brand",
+                        "node_id": 73
                     }
                 ]
             ]
         },
         {
-            "thought": "So I found:\n- \"Trinity Alps Wilderness Area Map - Waterproof\" (id: 78) - brand: U.S. Forest Service (id: 1022472)\n- \"Coconino National Forest Map - Waterproof\" (id: 76) - brand: USDA Forest Service (id: 1022864)\n- \"Pike National Forest Map - Waterproof\" (id: 73) - brand: Unknown\n\nThe most direct match is the \"Trinity Alps Wilderness Area Map - Waterproof\" (id: 78) which is directly branded by \"U.S. Forest Service\". Let me also check if the USDA Forest Service is related to U.S. Forest Service.\n\nActually, the user asked for a map created by the US Forest Service. The \"Trinity Alps Wilderness Area Map - Waterproof\" (id: 78) is directly associated with the U.S. Forest Service brand. This is the best answer.",
+            "thought": "So:\n- \"Trinity Alps Wilderness Area Map - Waterproof\" (id: 78) - brand: U.S. Forest Service (id: 1022472)\n- \"Coconino National Forest Map - Waterproof\" (id: 76) - brand: USDA Forest Service (id: 1022864)\n- \"Pike National Forest Map - Waterproof\" (id: 73) - brand: Unknown (id: 1023400)\n\nThe \"Trinity Alps Wilderness Area Map - Waterproof\" (id: 78) is directly associated with the \"U.S. Forest Service\" brand. The \"Coconino National Forest Map - Waterproof\" (id: 76) is associated with \"USDA Forest Service\" which is essentially the same organization.\n\nI'll recommend the Trinity Alps Wilderness Area Map as it's directly linked to the U.S. Forest Service node.",
             "actions": [
                 [
                     "finish",
@@ -63,8 +68,8 @@
             ]
         }
     ],
-    "input_tokens": 2193,
-    "generated_tokens": 603,
-    "latency": 7.015,
+    "input_tokens": 2363,
+    "generated_tokens": 758,
+    "latency": 8.827,
     "id": 2
 }

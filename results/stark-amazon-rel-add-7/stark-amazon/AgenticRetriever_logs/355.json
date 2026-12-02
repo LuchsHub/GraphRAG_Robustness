@@ -1,13 +1,12 @@
 {
     "steps": [
         {
-            "thought": "The user is asking about \"leader loops\" produced by \"CRTLND\". Let me search for this brand and product type in the knowledge graph.\n\nLet me first search for the brand \"CRTLND\" and also search for \"leader loops\" as a product.",
+            "thought": "The user is asking about \"leader loops\" produced by \"CRTLND\". Let me search for this brand and product type in the knowledge graph.\n\nLet me first search for CRTLND as a brand, and also search for \"leader loop\" as a product.",
             "actions": [
                 [
                     "global_search",
                     {
                         "search_term": "CRTLND",
-                        "node_type": "brand",
                         "top_k": 10
                     }
                 ],
@@ -15,14 +14,13 @@
                     "global_search",
                     {
                         "search_term": "leader loop",
-                        "node_type": "product",
                         "top_k": 10
                     }
                 ]
             ]
         },
         {
-            "thought": "I found the brand CRTLND with ID 968270. Now let me look at the products associated with this brand to find \"leader loops\". Let me explore the local neighborhood of the CRTLND brand node.",
+            "thought": "I found CRTLND as a brand (id: 968270). Now let me look at the products associated with this brand, and also search more specifically for \"leader loop\" products.",
             "actions": [
                 [
                     "local_search",
@@ -30,11 +28,19 @@
                         "node_id": 968270,
                         "edge_type": "has_brand"
                     }
+                ],
+                [
+                    "global_search",
+                    {
+                        "search_term": "leader loop product",
+                        "top_k": 10,
+                        "node_type": "product"
+                    }
                 ]
             ]
         },
         {
-            "thought": "I found a product: \"Cortland Slip-On Leader Loops\" with ID 5196. This is a leader loop product made by CRTLND (Cortland). Let me get more details about this product and also check if there are other leader loop products from this brand.",
+            "thought": "I found a product from CRTLND (Cortland): \"Cortland Slip-On Leader Loops Color: High-Vis Yellow; Weight: 50 lb. (8 -15 Wt. line)\" with id 5196. Let me get more details about this product and also check if there are other leader loop products from CRTLND.",
             "actions": [
                 [
                     "get_documents",
@@ -53,21 +59,74 @@
             ]
         },
         {
-            "thought": "I found the product. The CRTLND (Cortland) brand produces \"Cortland Slip-On Leader Loops\" (ID 5196). The reviews are positive - people find them easy to use and recommend them. Let me provide this as the answer.",
+            "thought": "I found the product. CRTLND (Cortland) produces \"Cortland Slip-On Leader Loops Color: High-Vis Yellow; Weight: 50 lb. (8 -15 Wt. line)\" (id: 5196). The reviews are positive - people find them easy to use and recommend them. Let me check if there are other leader loop products from CRTLND by searching more broadly.",
+            "actions": [
+                [
+                    "global_search",
+                    {
+                        "search_term": "Cortland leader loop",
+                        "top_k": 10,
+                        "node_type": "product"
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": "I found more Cortland leader loop products. Let me get details on the other two:\n- id: 139389 - Cortland Floating Slip-On Leader Loops Clear; 50 lb. (8 -15 Wt. line)\n- id: 139421 - Cortland 601758 Slip-On LDR LoopsFit Braided Float, 30-Pound\n\nLet me get their documents and check their brands.",
+            "actions": [
+                [
+                    "get_documents",
+                    {
+                        "node_ids": [
+                            139389,
+                            139421
+                        ]
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "node_id": 139389,
+                        "edge_type": "has_brand"
+                    }
+                ],
+                [
+                    "local_search",
+                    {
+                        "node_id": 139421,
+                        "edge_type": "has_brand"
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": "Now I have a good picture. Let me check the brand for product 139389 as well.",
+            "actions": [
+                [
+                    "local_search",
+                    {
+                        "node_id": 139389
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": "Product 139389 doesn't have a brand listed in its local search. Let me check if it's associated with CRTLND or Cortland.\n\nLet me now summarize what I've found:\n\n1. **Cortland Slip-On Leader Loops Color: High-Vis Yellow; Weight: 50 lb. (8 -15 Wt. line)** (id: 5196) - Brand: CRTLND. Reviews are positive - easy to use, secured well.\n\n2. **Cortland Floating Slip-On Leader Loops Clear; 50 lb. (8 -15 Wt. line)** (id: 139389) - No brand listed in local search, but the name says Cortland. Review is positive - works as expected, no breakage.\n\n3. **Cortland 601758 Slip-On LDR LoopsFit Braided Float, 30-Pound** (id: 139421) - Brand: Cortland. Mixed reviews - some positive (great product, easy to put on), some negative (poor quality, connection pulled loose).\n\nThe user is asking if there are leader loops produced by CRTLND that I would recommend. Based on the reviews:\n\n- Product 5196 (CRTLND brand) has very positive reviews - easy to use, secured well.\n- Product 139389 has a positive review - works as expected.\n- Product 139421 (Cortland brand) has mixed reviews.\n\nI would recommend products 5196 and 139389 based on their positive reviews. Let me provide the answer.",
             "actions": [
                 [
                     "finish",
                     {
                         "answer_ids": [
-                            5196
+                            5196,
+                            139389
                         ]
                     }
                 ]
             ]
         }
     ],
-    "input_tokens": 2785,
-    "generated_tokens": 478,
-    "latency": 6.151,
+    "input_tokens": 5044,
+    "generated_tokens": 1283,
+    "latency": 14.191,
     "id": 355
 }

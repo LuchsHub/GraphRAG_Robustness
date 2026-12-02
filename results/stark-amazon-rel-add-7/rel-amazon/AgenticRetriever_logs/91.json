@@ -61,51 +61,32 @@
             ]
         },
         {
-            "thought": "The local search shows that James Greene (node 989290) has one product with the \"has_brand\" relationship: \"James Greene Gator Jaw Release w/Wrist Strap\" (id: 42405). The other items are \"related to\" which could be different types of relationships.\n\nLet me check if there are more products by looking at the product's neighbors or checking other edge types. But based on the schema, the direct brand-to-product relationship is \"has_brand\". Let me also check if there are products that have this brand via other edge types.\n\nActually, looking at the schema more carefully:\n- product - has_brand - brand (product has brand)\n- brand - has_brand - product (brand has product)\n\nSo the \"has_brand\" edge from the brand node to the product node is the correct one. And I found one product: \"James Greene Gator Jaw Release w/Wrist Strap\" (id: 42405).\n\nLet me also check if there are any other connections I might be missing.",
+            "thought": "The local search shows that James Greene (node 989290) has one product with the \"has_brand\" relationship: \"James Greene Gator Jaw Release w/Wrist Strap\" (id: 42405). The other items are \"related_to\" which might not be products from this brand.\n\nLet me also check if there are products that have this brand via the reverse edge. Let me search for products with this brand.",
             "actions": [
                 [
-                    "local_search",
+                    "global_search",
                     {
-                        "node_id": 989290,
-                        "edge_type": "connected to"
-                    }
-                ],
-                [
-                    "local_search",
-                    {
-                        "node_id": 989290,
-                        "edge_type": "related to"
-                    }
-                ],
-                [
-                    "local_search",
-                    {
-                        "node_id": 989290,
-                        "edge_type": "associated with"
-                    }
-                ],
-                [
-                    "local_search",
-                    {
-                        "node_id": 989290,
-                        "edge_type": "linked with"
+                        "search_term": "James Greene products",
+                        "node_type": "product",
+                        "top_k": 10
                     }
                 ]
             ]
         },
         {
-            "thought": "The edge types with spaces don't work in the query. But from the earlier local search without specifying an edge type, I already got all the neighbors. The only product directly connected to James Greene via \"has_brand\" is \"James Greene Gator Jaw Release w/Wrist Strap\" (id: 42405).\n\nLet me also check if there are any other products that might be connected to this brand through other relationships. Let me look at the product node 42405 to see if there are other James Greene products connected to it.",
+            "thought": "None of those seem to be James Greene products. The only product directly associated with the James Greene brand (via has_brand) is \"James Greene Gator Jaw Release w/Wrist Strap\" (id: 42405). Let me verify by checking the product's brand.",
             "actions": [
                 [
                     "local_search",
                     {
-                        "node_id": 42405
+                        "node_id": 42405,
+                        "edge_type": "has_brand"
                     }
                 ]
             ]
         },
         {
-            "thought": "So the product \"James Greene Gator Jaw Release w/Wrist Strap\" (id: 42405) is the only product directly connected to the James Greene brand. The other items are related products or connected products, not products from the James Greene brand.\n\nBased on my search, James Greene has one product in the knowledge graph: \"James Greene Gator Jaw Release w/Wrist Strap\" (id: 42405).\n\nLet me finish with this answer.",
+            "thought": "Confirmed. The only product from the James Greene brand in this knowledge graph is \"James Greene Gator Jaw Release w/Wrist Strap\" (id: 42405). Let me provide this as the answer.",
             "actions": [
                 [
                     "finish",
@@ -118,8 +99,8 @@
             ]
         }
     ],
-    "input_tokens": 3856,
-    "generated_tokens": 1043,
-    "latency": 11.715,
+    "input_tokens": 3315,
+    "generated_tokens": 688,
+    "latency": 9.04,
     "id": 91
 }
