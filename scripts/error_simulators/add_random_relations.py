@@ -4,8 +4,8 @@ import os
 import random
 import shutil
 
-from utils import get_deduplicated_triples_from_csv
 from paths import ROOT_PATH, CONFIG_PATH
+from scripts.error_simulators.utils import get_deduplicated_triples_from_csv
 
 BASE_GRAPH = ROOT_PATH / "graphs" / "stark-amazon"
 
