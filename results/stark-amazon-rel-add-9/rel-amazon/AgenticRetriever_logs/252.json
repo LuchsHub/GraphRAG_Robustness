@@ -1,0 +1,95 @@
+{
+    "steps": [
+        {
+            "thought": "The user is asking about K3 duffles - they want to know what other items people usually look at when browsing K3 duffles. This is a \"also_view\" type question. Let me first search for K3 duffles in the knowledge graph.",
+            "actions": [
+                [
+                    "global_search",
+                    {
+                        "search_term": "K3 duffle",
+                        "top_k": 10
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": "Let me search more specifically for K3 brand and duffle products.",
+            "actions": [
+                [
+                    "global_search",
+                    {
+                        "search_term": "K3",
+                        "node_type": "brand",
+                        "top_k": 10
+                    }
+                ],
+                [
+                    "global_search",
+                    {
+                        "search_term": "K3 duffle bag",
+                        "node_type": "product",
+                        "top_k": 10
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": "I found the K3 brand (id: 990198) and a K3 duffle product (id: 768919 - K3 Excursion 60L Duffle/Backpack). Let me now look at what products people also view when looking at this K3 duffle. I'll use local_search with the \"also_view\" edge type on the K3 duffle product.",
+            "actions": [
+                [
+                    "local_search",
+                    {
+                        "node_id": 768919,
+                        "edge_type": "also_view"
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": "I found the products that people also view when looking at the K3 Excursion 60L Duffle/Backpack. Let me also check if there are other K3 duffle products in the graph.",
+            "actions": [
+                [
+                    "local_search",
+                    {
+                        "node_id": 990198,
+                        "edge_type": "has_brand"
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": "The K3 brand has one duffle product: K3 Excursion 60L Duffle/Backpack (id: 768919). The \"also_view\" results show three North Face Base Camp Duffels. Let me get the documents for these products to provide more details.",
+            "actions": [
+                [
+                    "get_documents",
+                    {
+                        "node_ids": [
+                            776189,
+                            743217,
+                            743210
+                        ]
+                    }
+                ]
+            ]
+        },
+        {
+            "thought": "Now I have the information I need. When people are browsing the K3 Excursion 60L Duffle/Backpack, they also view:\n\n1. The North Face Base Camp Duffel Large (Summit Gold/TNF Black - L) - id: 776189\n2. The North Face Base Camp Duffel, TNF Red / Black, One Size - id: 743217\n3. The North Face Base Camp Duffel-Large, TNF Black - id: 743210\n\nThese are all The North Face Base Camp Duffels in different color variants. Let me provide this answer.",
+            "actions": [
+                [
+                    "finish",
+                    {
+                        "answer_ids": [
+                            776189,
+                            743217,
+                            743210
+                        ]
+                    }
+                ]
+            ]
+        }
+    ],
+    "input_tokens": 8053,
+    "generated_tokens": 763,
+    "latency": 9.194,
+    "id": 252
+}
